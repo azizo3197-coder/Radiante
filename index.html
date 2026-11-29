@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 @keyframes bar{to{transform:none}}
 
 /* ---------- cursor + canvas ---------- */
-#dust{position:fixed;inset:0;z-index:5;pointer-events:none}
+#dust{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:5;pointer-events:none}
 .cur,.ring{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
 .cur{width:6px;height:6px;background:var(--gold2);box-shadow:0 0 14px 3px var(--gold)}
 .ring{width:38px;height:38px;border:1px solid #d9b46a88;transition:width .3s,height .3s,background .3s,border-color .3s;display:grid;place-items:center;font-size:9px;letter-spacing:.2em;color:var(--ink);font-family:var(--cin)}
