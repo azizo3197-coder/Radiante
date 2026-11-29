@@ -40,7 +40,6 @@ button{font:inherit;color:inherit;background:none;border:0}
 .ring{width:38px;height:38px;border:1px solid #d9b46a88;transition:width .3s,height .3s,background .3s,border-color .3s;display:grid;place-items:center;font-size:9px;letter-spacing:.2em;color:var(--ink);font-family:var(--cin)}
 .ring.big{width:70px;height:70px;background:#d9b46a26;border-color:var(--gold);backdrop-filter:blur(1px)}
 @media (hover:none),(pointer:coarse){.cur,.ring{display:none}}
-.spot{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),#d9b46a14,transparent 70%)}
 
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,56px);mix-blend-mode:normal;transition:background .4s,backdrop-filter .4s,padding .4s}
@@ -307,7 +306,6 @@ footer{position:relative;z-index:6;padding:50px clamp(18px,4vw,56px) 60px;displa
 
 <div id="loader"><div class="ld"><div class="drop"></div><b>RADIANTÉ</b><i></i></div></div>
 <div class="cur"></div><div class="ring"></div>
-<div class="spot"></div>
 <canvas id="dust"></canvas>
 
 <nav id="nav">
@@ -327,8 +325,7 @@ footer{position:relative;z-index:6;padding:50px clamp(18px,4vw,56px) 60px;displa
       <a href="#story" class="btn mag">Enter the spirit</a>
     </div>
   </div>
-  <div class="hint">✦ Move &amp; click — spray the mist</div>
-  <div class="scroll">Scroll<i></i></div>
+    <div class="scroll">Scroll<i></i></div>
 </header>
 
 <div class="marq"><div id="mq"></div></div>
@@ -512,7 +509,7 @@ $('#mq').innerHTML=[0,1].map(()=>words.map(w=>`${w}<span>✦</span>`).join('')).
 /* cursor */
 const cur=$('.cur'),ring=$('.ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';
-  document.documentElement.style.setProperty('--mx',mx+'px');document.documentElement.style.setProperty('--my',my+'px');});
+  });
 (function loop(){rx=lerp(rx,mx,.16);ry=lerp(ry,my,.16);ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
 $$('a,button,.flip,.pin,.opt').forEach(el=>{
   el.addEventListener('pointerenter',()=>{ring.classList.add('big');ring.textContent=el.matches('.flip')?'FLIP':el.matches('.pin')?'':'';});
@@ -530,8 +527,6 @@ const P=[];const N=innerWidth<700?45:110;
 for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.4,vx:(Math.random()-.5)*.2,vy:-Math.random()*.35-.05,a:Math.random()*.6+.2,m:0});
 const M=[];
 function burst(x,y,n=46){for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*1.5,s=Math.random()*7+2;M.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*5+2,l:1,g:Math.random()<.45})}}
-addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,.opt,.pin,.chip'))return;burst(e.clientX,e.clientY)});
-let trail=0;addEventListener('pointermove',e=>{if(fine&&++trail%3==0)M.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8-.3,r:Math.random()*3+1,l:.7,g:true})});
 (function draw(){cx.clearRect(0,0,W,H);
   for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130){const f=(130-d)/130;p.x+=dx/d*f*3;p.y+=dy/d*f*3}
     p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
@@ -756,8 +751,6 @@ renderQ();
 
 /* form */
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#form').style.display='none';$('#thanks').style.display='block';burst(innerWidth/2,innerHeight/2,90)});
-/* toast hint */
-setTimeout(()=>{const t=$('#toast');t.textContent='Tip: click anywhere to spray ✦';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)},5200);
 </script>
 </body>
 </html>
